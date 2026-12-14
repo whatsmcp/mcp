@@ -15,7 +15,7 @@
   <a href="https://whatsmcp.com"><img alt="Website" src="https://img.shields.io/badge/website-whatsmcp.com-22C55E?style=flat-square"></a>
   <a href="https://whatsmcp.com/docs/mcp"><img alt="Documentation" src="https://img.shields.io/badge/docs-%2Fdocs%2Fmcp-0A1120?style=flat-square"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP specification" src="https://img.shields.io/badge/MCP-2026--07--28-6E56CF?style=flat-square"></a>
-  <img alt="Tools" src="https://img.shields.io/badge/tools-48-0A1120?style=flat-square">
+  <img alt="Tools" src="https://img.shields.io/badge/tools-49-0A1120?style=flat-square">
   <a href="#connect-your-client"><img alt="Authentication" src="https://img.shields.io/badge/auth-OAuth%202.1%20%C2%B7%20API%20key-F5A623?style=flat-square"></a>
   <img alt="Status" src="https://img.shields.io/badge/status-live-22C55E?style=flat-square">
 </p>
@@ -66,6 +66,7 @@ OAuth, or presents an API key.
 - [Webhooks](#webhooks)
 - [Sending](#sending)
 - [Groups and channels](#groups-and-channels)
+- [REST API](#rest-api)
 - [Autonomous AI Agents](#autonomous-ai-agents)
 - [Business numbers (Cloud API)](#business-numbers-cloud-api)
 - [Calling over SIP](#calling-over-sip)
@@ -413,7 +414,7 @@ what lets an OAuth-capable client start the flow on its own.
 
 ## Tools
 
-48 tools. Which ones appear in `tools/list` depends on your plan and the kind of number — a
+49 tools. Which ones appear in `tools/list` depends on your plan and the kind of number — a
 tool your plan does not include, or that only applies to a Business (Cloud API) number, is
 **absent**, not present-and-refusing. [Console →
 Help](https://console.whatsmcp.com/help) lists the set *your* workspace gets, marked
@@ -439,6 +440,7 @@ account is usable only while its `state` is `connected`.
 | `wa_send_message` | Sends text, an image, a document or audio from one of your numbers; on a Business number, also an approved template |
 | `wa_list_messages` | Reads messages across accounts, oldest first, paged by cursor |
 | `wa_list_chats` | Lists an account's conversations — direct chats, groups and channels — each with its JID, type and archive status; `exclude_archived` leaves archived ones out |
+| `wa_archive_chat` | Archives or unarchives a conversation |
 | `wa_get_chat` | Recent messages for one account, no cursor — a one-off catch-up |
 | `wa_get_message` | Fetches **one** stored message by `message_id` or cursor — the one a webhook told you about, without paging |
 | `wa_get_message_context` | Reads a message with the few before and after it in the same conversation, for context |
@@ -758,17 +760,59 @@ delete.
 
 ---
 
+## REST API
+
+Not every integration is an AI client. The same workspace — the same accounts, the same plan,
+the **same API keys** — is also a plain **REST API over HTTPS**, for scripts, backends, CRMs and
+anything that speaks HTTP rather than MCP. Use MCP for your agents; use REST for everything else.
+
+| | |
+|---|---|
+| **Base URL** | `https://api.whatsmcp.com/v1` |
+| **Auth** | an API key, in `Authorization: Bearer <key>` or `X-API-Key: <key>` — the [same keys](#create-an-api-key) MCP uses |
+| **Contract** | an **OpenAPI 3.1** document, generated from the code that serves it — interactive at [`/docs`](https://api.whatsmcp.com/docs), raw at [`/openapi.json`](https://api.whatsmcp.com/openapi.json) |
+
+```sh
+curl -H "X-API-Key: $WAMCP_KEY" https://api.whatsmcp.com/v1/accounts
+```
+
+It covers accounts, messages, sending, chats, contacts, the blocklist, templates, the webhook
+and plan — the **same cursor polling** and the same structured refusals as the tools here,
+returned as [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem documents. Groups, calls,
+pairing and AI voice stay on MCP for now; the REST surface grows toward parity, and each new
+endpoint appears in the spec the moment it ships. Full reference:
+[whatsmcp.com/docs/rest](https://whatsmcp.com/docs/rest).
+
+---
+
 ## Autonomous AI Agents
 
 Everything above drives WhatsApp from **your own** AI. WhatsMCP can also run an **autonomous AI
 agent on the number itself** — it works your WhatsApp **around the clock, 24/7**, answering
 messages and calls on your behalf, with no client attached and nothing left running on your
-side. You build one in [Console → Agents](https://console.whatsmcp.com/agents).
+side. You build one with no code in [Console → Agents](https://console.whatsmcp.com/agents),
+publish it as an immutable version, and pause or resume it any time. Every conversation opens
+with an **editable AI disclosure**, and the agent **hands a chat to a human** on a keyword, when
+the model declines, or the moment you reply from the phone yourself. Full guide:
+[whatsmcp.com/docs/agents](https://whatsmcp.com/docs/agents).
 
-**Chat agent.** It replies to WhatsApp messages from a **knowledge base** you give it — upload
-files, paste text, or write Q&A — and answers from those rather than inventing; with no
-knowledge it says it does not know instead of guessing. It runs on **your own LLM key**, so the
-model and its cost stay yours, and it **hands over to a human** when it should.
+**Bring your own LLM key.** An agent answers with **your** model on **your** key — WhatsMCP never
+charges for tokens. Connect **Anthropic** or any **OpenAI-compatible** endpoint (OpenAI, xAI,
+Gemini, DeepSeek, Mistral, OpenRouter, Groq, or your own base URL); each key is verified on save,
+then stored sealed and write-only, and belongs to the workspace so every agent can use it. Choose
+an API tier that does **not** train on your data — the conversations are your customers'.
+
+**Knowledge — answers from your facts, not guesses.** Ground an agent in a **knowledge base**:
+upload files (PDF, Word, HTML, Markdown, CSV, text), paste text, or write Q&A pairs. It is indexed
+in the background and searched by **keyword** straight away; add one of your **OpenAI** keys for
+embeddings and it also searches by **meaning**. The agent pulls the best passages before each
+reply, or searches only when it decides it needs to — and with no knowledge it says it does not
+know rather than inventing.
+
+**Understands voice notes and images.** Connect a **speech-to-text key** (any OpenAI-compatible
+`/audio/transcriptions` provider) and inbound **voice notes are transcribed to text** the agent
+can read and answer; inbound **images** are described the same way. The transcription is recorded
+on the conversation, with its detected language, so your own reading of the thread sees it too.
 
 **Actions — the agent does things, not just answers.** Give an agent **actions** and it decides
 from the conversation when to use them, then acts on the result. Two kinds:
@@ -776,8 +820,8 @@ from the conversation when to use them, then acts on the result. Two kinds:
 - **Call your API** — an HTTP action you define (name, URL, parameters, credentials); the agent
   fills in the parameters to look up an order, check availability, book a slot, raise a ticket
   or update your CRM.
-- **Remote MCP tools** — connect an MCP server and every tool it exposes becomes an action, so
-  the agent reaches the same kind of tools your other AI clients do.
+- **Remote MCP tools** — connect an MCP server and the tools you pick from it become actions, so
+  the agent reaches the same kind of tools your other AI clients do (read-only to start).
 
 Actions are guard-railed: a **write action runs at most once per turn**, there are per-turn and
 per-chat limits, an action **can't reach a private or internal address**, and when the agent
@@ -792,7 +836,8 @@ can also drive these from your own client with the `wa_ai_*` tools and presets.
 
 Agents are a **paid capability**: your plan sets how many replies a month, how large a knowledge
 base, and how many actions per agent — `wa_get_plan` and [Console →
-Agents](https://console.whatsmcp.com/agents) show what yours allows.
+Agents](https://console.whatsmcp.com/agents) show what yours allows. They run on WhatsApp numbers,
+Personal and Business; on a Personal number you acknowledge WhatsApp's automation terms first.
 
 ---
 
@@ -810,12 +855,41 @@ What a Business number adds:
   `wa_list_templates` and `wa_delete_template`, then send one through `wa_send_message`.
 - **No QR, no handset.** A Business number connects with its Cloud API credentials, not by
   scanning a code, so nothing has to stay online on a phone.
+- **Official WhatsApp calling.** It places and answers WhatsApp calls through Meta's own
+  calling, once a customer allows it with a `call_permission` template.
 - **Several devices per number.** A Business line can run more than one login at once (rolling
   out), so several clients or agents can work the same number in parallel.
 
-A Business number is flagged as such in `wa_list_accounts`, and a tool or argument that only
-applies to one kind of number says so when it refuses. Everything else in this document —
-contacts, groups, calls, webhooks — works the same whichever kind you connect.
+**Connecting one.** In the console choose **Add a number → Connect with Facebook** and pick or
+create your WhatsApp Business Account and number in Meta's dialog; the number registers on the
+Cloud API by itself and appears in `wa_list_accounts`, flagged as a Business number. A tool or
+argument that only applies to one kind of number says so when it refuses; everything else in
+this document — contacts, groups, calls, webhooks — works the same whichever kind you connect.
+
+### Coexistence — keep the number on your WhatsApp Business app
+
+If the number is already in use in the **WhatsApp Business app**, you don't have to choose
+between the app and the API. Meta's official **Coexistence** onboarding puts the number on the
+Cloud API **while it stays fully live in the Business app** — you keep chatting on the phone, and
+your agent, the MCP tools and the REST API work the same number in parallel, with messages kept
+in sync both ways.
+
+Connect it in the console at **Add a number → "WhatsApp Business App Coexistence"**
+(<https://console.whatsmcp.com/number/add>):
+
+- The number must already be on the **WhatsApp Business app** (v2.24.17 or newer), and you sign
+  in with the Facebook / Meta account that owns it.
+- Meta sends a prompt to that number; you **scan a QR code (or enter a code) in the Business
+  app** and confirm — the confirm step is where you choose to **share chat history**.
+- Within **24 hours** of connecting, the number does a **one-time sync** of its contacts and its
+  recent **chat history** (about the last six months, one-to-one chats only — groups are not
+  included). Keep the Business app open while it runs.
+
+Coexistence is Meta's official onboarding, not the unofficial linked-device companion — and
+unlike the default **Connect with Facebook** flow, which registers a number for Cloud-API-only
+use and takes it **off** the Business app, Coexistence is the path that keeps both alive. It is
+enabled per workspace; if you don't see the option, [ask us](https://whatsmcp.com/contact) to
+switch it on.
 
 ---
 
@@ -836,6 +910,10 @@ We run the phone system: the number gets a SIP account on our server and you reg
 SIP phone, softphone or browser to it. The console shows the server, username and password
 (with **Show**, **Copy** and **New password**), and whether your phone and the WhatsApp
 bridge are each registered right now.
+
+For the free **Linphone** softphone there is a one-tap setup — **Set up Linphone** on the line
+mints a signed, short-lived config link and a QR, so a phone or desktop is provisioned by
+scanning it rather than copying credentials across by hand.
 
 Pick the **phone type** for the line — the two cannot share one endpoint:
 
@@ -978,11 +1056,15 @@ address.
 
 ## Telegram (coming soon)
 
-WhatsMCP is WhatsApp today. **Telegram is next** — the same MCP endpoint and the same style of
-tools, with a Telegram account connected much as a WhatsApp one is, so an agent already built
-against WhatsMCP reaches Telegram with little more than a new account linked. Want it early, or
-have a use case to help shape it? [Tell us](https://whatsmcp.com/contact) or watch
-[the repo](https://github.com/whatsmcp/mcp).
+WhatsMCP is WhatsApp today, and **Telegram is next** — the same MCP endpoint and the same style
+of tools, with a Telegram account connected much as a WhatsApp one is. The aim: an agent or
+integration already built against WhatsMCP reaches Telegram with little more than a new account
+linked — **messaging first** (read your chats and contacts, send and receive text and media), on
+one key and one workspace. The same autonomous **AI agent** you build here is designed to answer
+there too — one console, another channel.
+
+Want it early, or have a use case to help shape it? [Tell us](https://whatsmcp.com/contact) or
+watch [the repo](https://github.com/whatsmcp/mcp).
 
 ---
 
@@ -1005,7 +1087,10 @@ by Meta or WhatsApp.
 | | |
 |---|---|
 | Product site | <https://whatsmcp.com> |
-| Documentation | <https://whatsmcp.com/docs/mcp> |
+| Documentation — MCP server | <https://whatsmcp.com/docs/mcp> |
+| Documentation — REST API | <https://whatsmcp.com/docs/rest> |
+| Documentation — AI agents | <https://whatsmcp.com/docs/agents> |
+| Documentation — SIP trunk | <https://whatsmcp.com/docs/sip> |
 | Create an account | <https://console.whatsmcp.com/register> |
 | Sign in | <https://console.whatsmcp.com/login> |
 | Console | <https://console.whatsmcp.com> |
@@ -1014,6 +1099,7 @@ by Meta or WhatsApp.
 | Connect your AI client — Claude, ChatGPT, Codex, Cursor, Grok, Manus | <https://whatsmcp.com/connect> |
 | Integrations — Pipedrive & CRM | <https://whatsmcp.com/integrations> |
 | SIP ↔ WhatsApp voice bridge | <https://whatsmcp.com/sip> |
+| WhatsApp Business (Cloud API) | <https://whatsmcp.com/whatsapp-business-api> |
 | Engineering blog | <https://whatsmcp.com/blog> |
 | Model Context Protocol | <https://modelcontextprotocol.io> |
 | Organisation on GitHub | <https://github.com/whatsmcp> |
