@@ -48,7 +48,7 @@ OAuth, or presents an API key.
 > when you want Meta-reviewed templates — see [Business numbers](#business-numbers-cloud-api).
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="WhatsMCP architecture — your AI client connects over OAuth or an API key to one HTTPS MCP endpoint (api.whatsmcp.com/mcp), which drives your WhatsApp number, bridges calls to SIP, and runs hosted AI agents." width="820">
+  <img src="assets/architecture.svg" alt="WhatsMCP architecture — your AI client connects over MCP (OAuth or an API key), and backends over a REST API, to one host at api.whatsmcp.com, which drives your WhatsApp number (linked, Business or Coexistence), bridges calls to SIP, and runs hosted AI agents; Telegram is coming soon." width="820">
 </p>
 
 ---

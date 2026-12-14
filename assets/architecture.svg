@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="WhatsMCP architecture: your AI client connects over OAuth or an API key to one HTTPS MCP endpoint (api.whatsmcp.com/mcp), which drives your WhatsApp number, bridges calls to SIP, and runs hosted AI agents.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" role="img" aria-label="WhatsMCP architecture: your AI client connects over MCP (OAuth or an API key), and backends and scripts over a REST API, to one host at api.whatsmcp.com, which drives your WhatsApp number — linked, Business or Coexistence — bridges calls to SIP, and runs hosted AI agents. Telegram support is coming soon.">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#22C55E"/>
@@ -8,48 +8,63 @@
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="900" height="360" rx="16" fill="#0A1120"/>
-  <rect x="1" y="1" width="898" height="358" rx="15" fill="none" stroke="#223150" stroke-width="1.5"/>
+  <rect x="0" y="0" width="900" height="412" rx="16" fill="#0A1120"/>
+  <rect x="1" y="1" width="898" height="410" rx="15" fill="none" stroke="#223150" stroke-width="1.5"/>
 
   <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 
     <text x="32" y="33" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#7F8EA6">HOW WHATSMCP CONNECTS</text>
 
-    <!-- main flow (green) -->
-    <line x1="241" y1="110" x2="342" y2="110" stroke="#22C55E" stroke-width="2.5" marker-end="url(#ah)"/>
-    <line x1="596" y1="110" x2="697" y2="110" stroke="#22C55E" stroke-width="2.5" marker-end="url(#ah)"/>
-    <!-- branches (muted) -->
-    <path d="M450,161 C450,205 375,206 375,247" fill="none" stroke="#5B6B86" stroke-width="2" marker-end="url(#ahg)"/>
-    <path d="M490,161 C490,205 700,206 700,247" fill="none" stroke="#5B6B86" stroke-width="2" marker-end="url(#ahg)"/>
+    <!-- source → endpoint (green = MCP, muted = REST) -->
+    <line x1="226" y1="92" x2="300" y2="110" stroke="#22C55E" stroke-width="2.5" marker-end="url(#ah)"/>
+    <line x1="226" y1="159" x2="300" y2="142" stroke="#5B6B86" stroke-width="2" marker-end="url(#ahg)"/>
+    <text x="262" y="86" text-anchor="middle" font-size="10" fill="#93A0B7">MCP &#183; OAuth</text>
+    <text x="262" y="176" text-anchor="middle" font-size="10" fill="#93A0B7">REST &#183; key</text>
 
-    <text x="291" y="100" text-anchor="middle" font-size="11" fill="#93A0B7">OAuth &#183; API key</text>
-    <text x="646" y="100" text-anchor="middle" font-size="11" fill="#93A0B7">linked &#183; Business</text>
+    <!-- endpoint → channels (green = WhatsApp, dashed = Telegram soon) -->
+    <line x1="600" y1="110" x2="674" y2="95" stroke="#22C55E" stroke-width="2.5" marker-end="url(#ah)"/>
+    <path d="M600,142 L674,160" fill="none" stroke="#5B6B86" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahg)"/>
+    <text x="637" y="146" text-anchor="middle" font-size="10" fill="#64748B">soon</text>
+
+    <!-- endpoint → also powers (muted branches) -->
+    <path d="M430,176 C430,232 375,226 375,282" fill="none" stroke="#5B6B86" stroke-width="2" marker-end="url(#ahg)"/>
+    <path d="M470,176 C470,236 700,226 700,282" fill="none" stroke="#5B6B86" stroke-width="2" marker-end="url(#ahg)"/>
 
     <!-- Your AI client -->
-    <rect x="30" y="68" width="211" height="84" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
-    <text x="135" y="103" text-anchor="middle" font-size="15.5" font-weight="700" fill="#E8EEF6">Your AI client</text>
-    <text x="135" y="125" text-anchor="middle" font-size="11" fill="#93A0B7">Claude &#183; Cursor &#183; ChatGPT &#183; Codex</text>
+    <rect x="30" y="62" width="196" height="60" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
+    <text x="128" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EEF6">Your AI client</text>
+    <text x="128" y="109" text-anchor="middle" font-size="10" fill="#93A0B7">Claude &#183; Cursor &#183; ChatGPT &#183; Codex</text>
+
+    <!-- Backends & scripts (REST) -->
+    <rect x="30" y="130" width="196" height="58" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
+    <text x="128" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EEF6">Backends &amp; scripts</text>
+    <text x="128" y="177" text-anchor="middle" font-size="10" fill="#93A0B7">REST &#183; your CRM &#183; CI</text>
 
     <!-- Endpoint (brand green hero) -->
-    <rect x="342" y="60" width="254" height="100" rx="12" fill="#22C55E"/>
-    <text x="469" y="95" text-anchor="middle" font-size="15.5" font-weight="700" fill="#052E16">api.whatsmcp.com/mcp</text>
-    <text x="469" y="117" text-anchor="middle" font-size="11" fill="#064E26">one HTTPS endpoint &#183; Streamable HTTP</text>
-    <text x="469" y="134" text-anchor="middle" font-size="11" fill="#064E26">48 tools &#183; OAuth 2.1</text>
+    <rect x="300" y="76" width="300" height="100" rx="12" fill="#22C55E"/>
+    <text x="450" y="110" text-anchor="middle" font-size="15.5" font-weight="700" fill="#052E16">api.whatsmcp.com</text>
+    <text x="450" y="133" text-anchor="middle" font-size="10.5" fill="#064E26">/mcp &#183; Streamable HTTP &#183; 49 tools</text>
+    <text x="450" y="151" text-anchor="middle" font-size="10.5" fill="#064E26">/v1 &#183; REST &#183; OpenAPI 3.1</text>
 
     <!-- WhatsApp -->
-    <rect x="697" y="68" width="173" height="84" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
-    <text x="783" y="103" text-anchor="middle" font-size="15.5" font-weight="700" fill="#E8EEF6">WhatsApp</text>
-    <text x="783" y="125" text-anchor="middle" font-size="11" fill="#93A0B7">your linked number</text>
+    <rect x="674" y="62" width="196" height="66" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
+    <text x="772" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EEF6">WhatsApp</text>
+    <text x="772" y="112" text-anchor="middle" font-size="10" fill="#93A0B7">linked &#183; Business &#183; Coexistence</text>
+
+    <!-- Telegram (coming soon) -->
+    <rect x="674" y="136" width="196" height="52" rx="12" fill="#0E1830" stroke="#2B3E62" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="772" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#93A0B7">Telegram</text>
+    <text x="772" y="179" text-anchor="middle" font-size="10" fill="#64748B">messaging &#183; coming soon</text>
 
     <!-- SIP -->
-    <rect x="250" y="247" width="250" height="82" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
-    <text x="375" y="281" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EEF6">SIP bridge</text>
-    <text x="375" y="303" text-anchor="middle" font-size="11" fill="#93A0B7">WhatsApp calls &#8596; SIP phone / PBX</text>
+    <rect x="250" y="282" width="250" height="82" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
+    <text x="375" y="316" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EEF6">SIP bridge</text>
+    <text x="375" y="338" text-anchor="middle" font-size="11" fill="#93A0B7">WhatsApp calls &#8596; SIP phone / PBX</text>
 
     <!-- AI Agents -->
-    <rect x="540" y="247" width="320" height="82" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
-    <text x="700" y="281" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EEF6">Autonomous AI Agents</text>
-    <text x="700" y="303" text-anchor="middle" font-size="11" fill="#93A0B7">24/7 &#183; chat + ElevenLabs voice</text>
+    <rect x="540" y="282" width="320" height="82" rx="12" fill="#16213C" stroke="#2B3E62" stroke-width="1"/>
+    <text x="700" y="316" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EEF6">Autonomous AI Agents</text>
+    <text x="700" y="338" text-anchor="middle" font-size="10.5" fill="#93A0B7">24/7 &#183; chat &amp; voice &#183; knowledge &#183; actions</text>
 
   </g>
 </svg>
