@@ -74,6 +74,7 @@ OAuth, or presents an API key.
 - [Refusals and error handling](#refusals-and-error-handling)
 - [Security model](#security-model)
 - [Telegram (coming soon)](#telegram-coming-soon)
+- [Articles](#articles)
 - [Status and licence](#status-and-licence)
 - [Links](#links)
 
@@ -1068,6 +1069,22 @@ watch [the repo](https://github.com/whatsmcp/mcp).
 
 ---
 
+## Articles
+
+The posts from the [WhatsMCP blog](https://whatsmcp.com/blog) are mirrored here as Markdown,
+in [`articles/`](articles/): hands-on guides and engineering write-ups. A few to start with:
+
+- [How to Connect an AI Agent to WhatsApp (MCP, 2026)](articles/connect-ai-agent-to-whatsapp-mcp.md)
+- [When an Autonomous Agent Gets a WhatsApp Number](articles/autonomous-agents-whatsapp-number.md)
+- [Templates as Tools: How AI Agents Work Within WhatsApp Business](articles/templates-as-tools-ai-agents-whatsapp-business.md)
+- [Designing MCP Servers Agents Actually Use](articles/designing-mcp-servers-agents-actually-use.md)
+- [Bridging WhatsApp and PBX: Low-Latency SIP Trunking Internals](articles/bridging-whatsapp-and-pbx.md)
+
+Each article links back to its original on whatsmcp.com, which is the canonical version and
+the one that is kept up to date.
+
+---
+
 ## Status and licence
 
 WhatsMCP is **live and self-serve** — the service described here runs in production and you
@@ -1101,6 +1118,7 @@ by Meta or WhatsApp.
 | SIP ↔ WhatsApp voice bridge | <https://whatsmcp.com/sip> |
 | WhatsApp Business (Cloud API) | <https://whatsmcp.com/whatsapp-business-api> |
 | Engineering blog | <https://whatsmcp.com/blog> |
+| Articles — the blog as Markdown, in this repo | [`articles/`](articles/) |
 | Model Context Protocol | <https://modelcontextprotocol.io> |
 | Organisation on GitHub | <https://github.com/whatsmcp> |
 | Privacy Policy | <https://whatsmcp.com/privacy> |
