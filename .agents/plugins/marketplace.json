@@ -1,0 +1,20 @@
+{
+  "name": "whatsmcp",
+  "interface": {
+    "displayName": "WhatsMCP"
+  },
+  "plugins": [
+    {
+      "name": "whatsmcp",
+      "source": {
+        "source": "local",
+        "path": "./plugins/whatsmcp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Communication"
+    }
+  ]
+}

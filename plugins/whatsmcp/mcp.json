@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "whatsmcp": {
+      "type": "streamable-http",
+      "url": "https://api.whatsmcp.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://console.whatsmcp.com/oauth/authorize",
+            "tokenUrl": "https://api.whatsmcp.com/oauth/token",
+            "client": {
+              "mode": "cimd"
+            },
+            "resource": "https://api.whatsmcp.com/mcp"
+          }
+        }
+      }
+    }
+  }
+}

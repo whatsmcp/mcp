@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "whatsmcp",
+  "version": "1.0.0",
+  "description": "Give your AI assistant a real WhatsApp account: read chats, draft replies, manage templates, and send only after you confirm.",
+  "author": {
+    "name": "Skylark Labs Ltd",
+    "url": "https://whatsmcp.com"
+  },
+  "homepage": "https://whatsmcp.com",
+  "keywords": [
+    "whatsapp",
+    "whatsapp business",
+    "telegram",
+    "inbox",
+    "messaging",
+    "customer support",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WhatsMCP",
+        "shortDescription": "All your numbers",
+        "longDescription": "Give your AI assistant a real WhatsApp account. WhatsMCP is a hosted Model Context Protocol (MCP) server for WhatsApp: link a number once in the WhatsMCP console, then read and answer chats from your assistant through one HTTPS connection. It works with personal WhatsApp numbers, official WhatsApp Business numbers (Meta's WhatsApp Business Platform / Cloud API), and — in beta — Telegram accounts and bots. Find conversations waiting for a reply, read a chat with its photos and files, draft a response, and send it only after you confirm the recipient and the exact text. List, write, and send message templates on Business numbers. Linking a number and choosing a plan happen in the WhatsMCP console, never inside the assistant. This self-distributed edition covers all your numbers; a separate WhatsApp Business edition in the ChatGPT directory covers official Business numbers only. WhatsMCP is independent and is not affiliated with WhatsApp, Meta, or Telegram.",
+        "developerName": "Skylark Labs Ltd",
+        "category": "Communication",
+        "capabilities": [
+          "Read WhatsApp and Telegram chats across the user's connected numbers",
+          "Find conversations that are waiting for a reply",
+          "Draft replies and send only after the user confirms",
+          "List, create, and send Meta-approved message templates on Business numbers"
+        ],
+        "websiteURL": "https://whatsmcp.com",
+        "supportURL": "https://whatsmcp.com/contact",
+        "privacyPolicyURL": "https://whatsmcp.com/privacy",
+        "termsOfServiceURL": "https://whatsmcp.com/terms",
+        "defaultPrompt": [
+          "Which of my WhatsApp chats are waiting for a reply?",
+          "Summarize my last WhatsApp conversation and draft a reply.",
+          "List my WhatsApp message templates and help me write a new one."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
