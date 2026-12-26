@@ -438,7 +438,7 @@ account is usable only while its `state` is `connected`.
 
 | Tool | Does |
 |---|---|
-| `wa_send_message` | Sends text, an image, a document or audio from one of your numbers; on a Business number, also an approved template |
+| `wa_send_message` | Sends text, an image, a document, audio, a video, a location or a contact card from one of your numbers; on a Business number, also an approved template |
 | `wa_list_messages` | Reads messages across accounts, oldest first, paged by cursor |
 | `wa_list_chats` | Lists an account's conversations — direct chats, groups and channels — each with its JID, type and archive status; `exclude_archived` leaves archived ones out |
 | `wa_archive_chat` | Archives or unarchives a conversation |
@@ -646,7 +646,7 @@ Each row says who and where:
 | `peer` | The other party's number. **In a group or channel this is the individual sender**, not the conversation |
 | `chat` | The conversation JID — `…@g.us` for a group, `…@newsletter` for a channel |
 | `chat_kind` | `dm`, `group`, `channel` or `broadcast` |
-| `kind` / `text` | The content kind and the body (only text carries a body — fetch the rest with `wa_get_media`) |
+| `kind` / `text` | The content kind and the body. Text carries a body, and so do captions; a location and a contact card read as one line, such as `Big Ben, London SW1A 0AA (51.5007, -0.1246)`. Fetch an attachment with `wa_get_media` |
 | `at`, `message_id` | RFC3339 timestamp, and WhatsApp's id |
 
 To reply: in a **DM** send `to` the peer's number; in a **group or channel** send `to` the
@@ -734,6 +734,29 @@ Attachments ride the same tool. `text` becomes the caption where one applies:
 | `image_base64` + `image_mime` | 5 MiB decoded | JPEG or PNG |
 | `document_base64` + `document_mime` + `document_filename` | 20 MiB decoded | Any file; the filename is what the recipient sees |
 | `audio_base64` + `audio_mime` (+ `audio_seconds`, `audio_ptt`) | 16 MiB decoded | `audio_ptt: true` sends a voice note. Audio has no caption |
+| `video_base64` | 16 MiB decoded | MP4 or 3GP with H.264 video and AAC sound; send a video in any other format or codec as a document |
+
+A location and a contact card carry no file, and no text:
+
+```jsonc
+wa_send_message({
+  "account_id": "acct_…",
+  "to": "447700900111",
+  "location": { "latitude": 51.5007, "longitude": -0.1246,
+                "name": "Big Ben", "address": "London SW1A 0AA" }      // name, address: optional
+})
+
+wa_send_message({
+  "account_id": "acct_…",
+  "to": "447700900111",
+  "contact_card": { "name": "Jane Doe", "phones": ["447700900123"] }   // up to 20 numbers
+})
+```
+
+A video, a location and a contact card each go in a message of their own, to a person or a
+group; a video can also go to a channel. Personal and Business numbers both send them. A
+Business number can do so only within 24 hours of the person's last message, as with
+everything except a template.
 
 **Check the returned `status`. The three values mean different things:**
 
